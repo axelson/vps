@@ -4,6 +4,15 @@
 
 See `docs/bootstrapping.md` for initial bootstrapping instructions
 
+## Checks
+
+Run on the host target (unset `MIX_TARGET` first if you've exported it for a deploy):
+
+- `mix precommit` — fast: compile with warnings as errors, unused lock entries,
+  formatting, and stale tests, for the root app and `apps/file_hosting`
+- `mix check` — the same in full, plus an `x86_64`/`prod` compile with warnings as
+  errors and `go vet` on the file_hosting lint tool
+
 ## Deploy to production (vultr.com) with nerves_system_x86_64 (current)
 
 Build and upload — set `VPS_INSTANCE` to select the domain config:

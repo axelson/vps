@@ -16,8 +16,14 @@ defmodule Vps.MixProject do
       build_embedded: true,
       aliases: aliases(),
       deps: deps(),
-      releases: [{@app, release()}],
-      preferred_cli_target: [run: :host, test: :host]
+      releases: [{@app, release()}]
+    ]
+  end
+
+  def cli do
+    [
+      preferred_targets: [run: :host, test: :host, precommit: :host, check: :host],
+      preferred_envs: [precommit: :test, check: :test]
     ]
   end
 
@@ -94,7 +100,34 @@ defmodule Vps.MixProject do
 
   defp aliases do
     [
-      setup: ["deps.get"]
+      setup: ["deps.get"],
+      "check.common": [
+        &ensure_host_target!/1,
+        "compile --warnings-as-errors",
+        "deps.unlock --check-unused",
+        "format --check-formatted"
+      ],
+      precommit: [
+        "check.common",
+        "test --stale",
+        "cmd --cd apps/file_hosting mix precommit"
+      ],
+      check: [
+        "check.common",
+        "test",
+        "cmd --cd apps/file_hosting mix check",
+        "cmd env MIX_TARGET=x86_64 MIX_ENV=prod VPS_INSTANCE=production mix compile --warnings-as-errors",
+        "cmd --cd apps/file_hosting/skill/lint go vet ./..."
+      ]
     ]
+  end
+
+  # preferred_targets only applies when MIX_TARGET is unset, and the deploy
+  # instructions export MIX_TARGET=x86_64, so fail fast instead of checking the
+  # wrong target.
+  defp ensure_host_target!(_args) do
+    if Mix.target() != :host do
+      Mix.raise("precommit/check must run on the host target; unset MIX_TARGET or set it to host")
+    end
   end
 end
