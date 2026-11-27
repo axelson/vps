@@ -32,17 +32,14 @@ defmodule Vps.Application do
   # List all child processes to be supervised
   def children(:host) do
     [
-      # Children that only run on the host
-      # Starts a worker by calling: Vps.Worker.start_link(arg)
-      # {Vps.Worker, arg},
+      # No network to wait for on the host
+      {Task, &Vps.StartWhenOnline.start_bruddahbot/0}
     ]
   end
 
   def children(_target) do
     [
-      # Children for all targets except host
-      # Starts a worker by calling: Vps.Worker.start_link(arg)
-      # {Vps.Worker, arg},
+      Vps.StartWhenOnline
     ]
   end
 

@@ -2,10 +2,14 @@
 
 The HiCapacity Slack bot, from the private repo
 [`axelson/bruddahbot-reborn`](https://github.com/axelson/bruddahbot-reborn). It's an
-OTP application dependency: it starts with the node, connects to Slack over Socket
+OTP application dependency: it starts once the network is up, connects over Socket
 Mode, and needs no public URL or endpoint. Its design is in that repo's
 `docs/DESIGN.md`.
 
+- **Startup:** it's in the release but not started at boot (`runtime: false` and
+  `applications: [bruddahbot: :load]` in `mix.exs`). `Vps.StartWhenOnline` starts
+  it once VintageNet reports `:internet`, so its first Slack calls don't fail on
+  DNS. It runs as a temporary application, so it can't take the node down.
 - **Host:** without tokens it starts disabled and keeps its database in
   `tmp/bruddahbot.db`. `Bruddahbot.status()` says why it's disabled.
 - **Device:** tokens come from `/data/.target.secret.exs`, and the database is

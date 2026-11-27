@@ -71,8 +71,10 @@ defmodule Vps.MixProject do
       {:jamroom, github: "axelson/jamroom"},
       # In-repo, kept standalone so it can be extracted (see apps/file_hosting/docs/design.md)
       {:file_hosting, path: "apps/file_hosting"},
-      # Slack bot (private repo, so SSH); starts disabled without tokens. See docs/bruddahbot.md
-      {:bruddahbot, git: "git@github.com:axelson/bruddahbot-reborn.git"},
+      # Slack bot (private repo, so SSH); starts disabled without tokens. Not started
+      # at boot: Vps.Application starts it, on targets once the network is up. See
+      # docs/bruddahbot.md
+      {:bruddahbot, git: "git@github.com:axelson/bruddahbot-reborn.git", runtime: false},
 
       # helpers
       {:log_viz, github: "axelson/log_viz"},
@@ -92,6 +94,8 @@ defmodule Vps.MixProject do
   def release do
     [
       overwrite: true,
+      # In the release and loaded at boot, but not started (see Vps.StartWhenOnline)
+      applications: [bruddahbot: :load],
       cookie: "#{@app}_cookie",
       include_erts: &Nerves.Release.erts/0,
       steps: [&Nerves.Release.init/1, :assemble],
