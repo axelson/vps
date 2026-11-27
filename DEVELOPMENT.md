@@ -31,6 +31,10 @@ The first deploy that includes file_hosting (files.jasonaxelson.com) needs DNS, 
 secret-file update, and a Keychain token; see the production checklist in
 `apps/file_hosting/docs/design.md`.
 
+The first deploy that includes Bruddahbot (the Slack bot) needs its database
+copied and its tokens added to the secret file before the upload; see
+`docs/bruddahbot.md`.
+
 If `upload.sh` doesn't exist, generate it first:
 
 ```sh

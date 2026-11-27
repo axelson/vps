@@ -97,6 +97,9 @@ config :file_hosting,
   storage_dir: Path.expand("../tmp/file-hosting", __DIR__),
   api_token: "dev-token"
 
+# No tokens on the host, so the bot stays disabled; keep its database out of /data.
+config :bruddahbot, Bruddahbot.Repo, database: Path.expand("../tmp/bruddahbot.db", __DIR__)
+
 config :main_proxy,
   http: [:inet6, port: 4000],
   https: [:inet6, port: 4103]

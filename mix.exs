@@ -71,6 +71,8 @@ defmodule Vps.MixProject do
       {:jamroom, github: "axelson/jamroom"},
       # In-repo, kept standalone so it can be extracted (see apps/file_hosting/docs/design.md)
       {:file_hosting, path: "apps/file_hosting"},
+      # Slack bot (private repo, so SSH); starts disabled without tokens. See docs/bruddahbot.md
+      {:bruddahbot, git: "git@github.com:axelson/bruddahbot-reborn.git"},
 
       # helpers
       {:log_viz, github: "axelson/log_viz"},
