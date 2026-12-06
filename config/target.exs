@@ -113,10 +113,11 @@ if keys == [],
     See your project's config.exs for this error message.
     """)
 
-# Internet scanners probe port 22 constantly. Erlang's ssh defaults to one login
-# at a time with a 2-minute negotiation timeout, so a slow scanner can make real
-# logins (and firmware uploads) wait minutes.
+# Internet scanners probe port 22 constantly, so SSH (and firmware uploads) use a
+# high port. Erlang's ssh also defaults to one login at a time with a 2-minute
+# negotiation timeout, so a slow scanner could make real logins wait minutes.
 config :nerves_ssh,
+  port: 38417,
   authorized_keys: Enum.map(keys, &File.read!/1),
   daemon_option_overrides: [parallel_login: true, negotiation_timeout: 15_000]
 

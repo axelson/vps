@@ -30,7 +30,7 @@ To wipe the disk and start fresh:
 ```
 
 Port mappings:
-- `localhost:10022` → SSH (port 22)
+- `localhost:10022` → SSH (port 38417, set in `config/target.exs`)
 - `localhost:8080` → HTTP (port 80)
 
 **Note:** The IEx console is configured for VGA (`ctty tty1`), so it does not appear in the terminal when running with `-nographic`. Use SSH to access IEx instead (see below).

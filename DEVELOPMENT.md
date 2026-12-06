@@ -35,6 +35,14 @@ The first deploy that includes Bruddahbot (the Slack bot) needs its database
 copied and its tokens added to the secret file before the upload; see
 `docs/bruddahbot.md`.
 
+SSH listens on port 38417, not 22 (`config/target.exs`). `~/.ssh/config` needs:
+
+```ssh-config
+Host vultr
+  HostName 144.202.117.48
+  Port 38417
+```
+
 If `upload.sh` doesn't exist, generate it first:
 
 ```sh

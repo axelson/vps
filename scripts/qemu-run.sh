@@ -2,7 +2,7 @@
 # Run the x86_64 Nerves firmware in QEMU.
 #
 # Port mappings:
-#   10022 -> 22  (SSH)
+#   10022 -> 38417  (SSH; the port is set in config/target.exs)
 #   8080  -> 80  (HTTP)
 #
 # On first run, creates and flashes a virtual disk at /tmp/nerves-qemu.img.
@@ -34,6 +34,6 @@ echo ""
 
 qemu-system-x86_64 \
   -drive file="$DISK",if=virtio,format=raw \
-  -netdev user,id=net0,hostfwd=tcp::10022-:22,hostfwd=tcp::8080-:80 \
+  -netdev user,id=net0,hostfwd=tcp::10022-:38417,hostfwd=tcp::8080-:80 \
   -device virtio-net-pci,netdev=net0 \
   -m 2048
